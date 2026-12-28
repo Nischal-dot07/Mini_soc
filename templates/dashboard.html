@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini SOC Lab - Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Mini SOC Lab Dashboard</h1>
+      <span class="muted">Logged in as <strong>{{ username }}</strong></span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/api/export-csv" class="btn secondary">Export CSV</a>
+      <a href="/logout" class="btn danger">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Stats -->
+    <section class="stats-grid">
+      <div class="card stat">
+        <span class="muted">Total Events</span>
+        <h2 id="stat-total">0</h2>
+      </div>
+      <div class="card stat">
+        <span class="muted">High / Critical Alerts</span>
+        <h2 id="stat-high" class="text-danger">0</h2>
+      </div>
+      <div class="card stat">
+        <span class="muted">Blocked IPs</span>
+        <h2 id="stat-blocked" class="text-warning">0</h2>
+      </div>
+      <div class="card stat">
+        <span class="muted">Gmail Alerts</span>
+        <h2 id="stat-email" class="text-success">ON</h2>
+      </div>
+    </section>
+
+    <!-- Attack Simulator -->
+    <section class="card">
+      <div class="section-header">
+        <h3>1-Click Attack Simulator (Safe Testing)</h3>
+        <span id="sim-status" class="status-text"></span>
+      </div>
+      <div class="button-row">
+        <button class="btn secondary" onclick="simulateAttack('unknown_login')">Simulate Unknown Login</button>
+        <button class="btn secondary" onclick="simulateAttack('sqli')">Simulate SQL Injection</button>
+        <button class="btn secondary" onclick="simulateAttack('bruteforce')">Simulate Brute Force</button>
+        <button class="btn secondary" onclick="simulateAttack('honeypot')">Trigger Honeypot Trap</button>
+      </div>
+    </section>
+
+    <!-- Live Alerts Table -->
+    <section class="card">
+      <div class="section-header">
+        <h3>Live Security Alerts (Auto-refreshes every 5s)</h3>
+        <div class="button-row">
+          <button class="btn secondary" onclick="loadDashboard()">Refresh</button>
+          <button class="btn danger" onclick="clearAlerts()">Clear Logs</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Severity</th>
+              <th>Event Type</th>
+              <th>Source IP</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="alerts-body">
+            <tr><td colspan="5" class="muted">Loading alerts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Blocked IPs & Settings -->
+    <section class="two-col">
+      <div class="card">
+        <h3>Blocked IPs</h3>
+        <ul id="blocked-list" class="blocked-list">
+          <li class="muted">No IPs blocked yet.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>SOC & Gmail Settings</h3>
+        <form id="settings-form">
+          <label class="checkbox-row">
+            <input type="checkbox" id="setting-email-enabled" />
+            <span>Enable Gmail Alert Notifications</span>
+          </label>
+
+          <label for="setting-receiver">Alert Receiver Gmail</label>
+          <input type="email" id="setting-receiver" placeholder="your_email@gmail.com" required />
+
+          <label for="setting-threshold">Auto-Block After Failed Logins</label>
+          <input type="number" id="setting-threshold" min="1" max="20" value="3" required />
+
+          <div class="button-row">
+            <button type="submit" class="btn primary">Save Settings</button>
+            <button type="button" class="btn secondary" id="test-email-btn">Send Test Gmail</button>
+          </div>
+          <p id="settings-status" class="status-text"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
