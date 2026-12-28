@@ -156,7 +156,7 @@ This project is built strictly for **educational and defensive cybersecurity lab
 
 <div align="center">
 
-Built with curiosity for defensive cybersecurity by **Your Name**  
+Built with curiosity for defensive cybersecurity by **Nischal**  
 ⭐ If you found this project helpful, feel free to star the repo!
 
 </div>
