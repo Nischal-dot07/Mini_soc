@@ -21,8 +21,7 @@
 
 **Mini SOC Lab** simulates the real-world **Detect → Log → Alert → Respond** workflow used by SOC analysts. It pairs a monitored login portal with a live security dashboard—all in one lightweight Python + HTML/CSS/JS application that runs locally in minutes.
 
-> 💡 **Tip:** Take screenshots of your Login Page and SOC Dashboard, save them in a `screenshots/` folder, and replace the placeholder links below to make your repository stand out even more!
-
+>
 <!-- Uncomment after adding your screenshots:
 <div align="center">
   <img src="screenshots/dashboard.png" alt="Mini SOC Lab Dashboard" width="85%" />
