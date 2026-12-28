@@ -21,12 +21,13 @@ from flask import (
 )
 from werkzeug.security import check_password_hash, generate_password_hash
 
-load_dotenv()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-soc-secret-key")
 
-DB_PATH = "soc.db"
+DB_PATH = os.path.join(BASE_DIR, "soc.db")
 ADMIN_USER = os.getenv("ADMIN_USER", "admin")
 ADMIN_PASS_HASH = generate_password_hash(os.getenv("ADMIN_PASS", "admin123"))
 
@@ -138,10 +139,7 @@ def send_gmail_async(subject, body):
     settings = get_settings()
     if settings.get("email_alerts_enabled", "true").lower() != "true":
         return
-    thread = threading.Thread(
-        target=send_gmail_now, args=(subject, body), daemon=True
-    )
-    thread.start()
+    send_gmail_now(subject, body)
 
 
 def log_alert(ip, event_type, severity, details, send_mail=False, user_agent=None):
@@ -530,6 +528,7 @@ def api_export_csv():
     )
 
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
