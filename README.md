@@ -121,7 +121,8 @@ ALERT_RECEIVER=your_email@gmail.com
 ```bash
 python app.py
 ```
-Open **`http://127.0.0.1:5000`** in your browser.
+Open **`http://127.0.0.1:5000`** in your browser.its a visual studio server.
+open**'https://github.com/Nischal-dot07'** open in all devices.
 - **Login details:** `nischal` / `nischal123`
 - **Test Alerts:** Try a fake username, click `/admin-secret`, or use the **1-Click Attack Simulator** and **Send Test Gmail** buttons inside the dashboard.
 
